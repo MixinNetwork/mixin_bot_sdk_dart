@@ -26,14 +26,17 @@ void main() {
     expect(base64Decode(data.data), bytes);
   });
 
-  test('falls back to data from old servers', () {
+  test('ignores the data key', () {
     final data = BlazeMessageData.fromJson(_json({'data': 'aGk+/w=='}));
-    expect(base64Decode(data.data), bytes);
+    expect(data.data, '');
   });
 
-  test('round-trips through toJson', () {
+  test('toJson writes data_base64 and round-trips the same bytes', () {
     final data = BlazeMessageData.fromJson(_json({'data_base64': 'aGk-_w'}));
-    expect(BlazeMessageData.fromJson(data.toJson()).data, 'aGk+/w==');
+    final json = data.toJson();
+    expect(json.containsKey('data'), isFalse);
+    expect(json['data_base64'], 'aGk+/w==');
+    expect(base64Decode(BlazeMessageData.fromJson(json).data), bytes);
   });
 
   test('status entries without a payload parse', () {

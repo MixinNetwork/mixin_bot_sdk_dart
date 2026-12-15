@@ -37,7 +37,7 @@ class BlazeMessageData {
   String? category;
 
   /// Standard padded base64, whichever form the server sent.
-  @JsonKey(name: 'data', readValue: _readData)
+  @JsonKey(name: 'data_base64', readValue: _readData)
   String data;
   @JsonKey(name: 'status')
   MessageStatus status;
@@ -61,10 +61,9 @@ class BlazeMessageData {
 
   Map<String, dynamic> toJson() => _$BlazeMessageDataToJson(this);
 
-  // The server sends unpadded base64url in data_base64; old servers send
-  // padded standard base64 in data.
+  // The server sends unpadded base64url; same key as the Go SDK.
   static Object _readData(Map<dynamic, dynamic> json, String key) =>
-      base64.normalize((json['data_base64'] ?? json[key] ?? '') as String);
+      base64.normalize((json[key] ?? '') as String);
 
   String get senderId =>
       (representativeId?.isNotEmpty ?? false) ? representativeId! : userId;
