@@ -1,3 +1,7 @@
+## 2.0.1
+* `Account.pinToken` is nullable. The server no longer returns `pin_token`; use `pinTokenBase64`.
+* `BlazeMessageData.data` reads `data_base64` (unpadded base64url) and falls back to `data`. It is always normalized to padded standard base64, so existing readers keep working.
+
 ## 2.0.0
 * **Breaking:** `signAuthTokenWithEdDSA` and `signAuthTokenWithRSA` take a `requestId` after `body`, which becomes the token's `jti`. The server now rejects a token whose `jti` is not the `X-Request-Id` of the request (`request_id_mismatch`). Send the same ID in that header.
 * `Client` sends an `X-Request-Id` on every request and signs it as the `jti`. An `X-Request-Id` set by the caller is kept.
