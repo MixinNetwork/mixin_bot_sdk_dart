@@ -19,7 +19,6 @@ class Account with Equatable {
     required this.isVerified,
     required this.isScam,
     required this.sessionId,
-    required this.pinToken,
     required this.pinTokenBase64,
     required this.codeId,
     required this.codeUrl,
@@ -67,8 +66,6 @@ class Account with Equatable {
   final bool isScam;
   @JsonKey(name: 'session_id')
   final String sessionId;
-  @JsonKey(name: 'pin_token')
-  final String pinToken;
   @JsonKey(name: 'pin_token_base64')
   final String pinTokenBase64;
   @JsonKey(name: 'code_id')
@@ -120,7 +117,6 @@ class Account with Equatable {
     isVerified,
     isScam,
     sessionId,
-    pinToken,
     pinTokenBase64,
     codeId,
     codeUrl,
