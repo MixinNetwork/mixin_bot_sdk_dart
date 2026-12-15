@@ -57,7 +57,7 @@ void main() async {
   print(hex.encode(ed.seed(keyPair.privateKey)));
   await userClient.accountApi.updateTipPin(
     legacyPin: '',
-    pinTokenBase64: user.pinToken,
+    pinTokenBase64: user.pinTokenBase64,
     sessionKeyBase64: sessionKey.privateKey.bytes.base64Encode(),
     tipPublicKeyHex: keyPair.publicKey.bytes.toHexString(),
   );
@@ -66,7 +66,7 @@ void main() async {
   final timestamp = DateTime.now().microsecondsSinceEpoch * 1000;
   await userClient.accountApi.verifyPin(
     encryptTipPin(
-      pinTokenBase64: user.pinToken,
+      pinTokenBase64: user.pinTokenBase64,
       privateKeyBase64: sessionKey.privateKey.bytes.base64Encode(),
       iterator: timestamp,
       tipPrivateKey: Uint8List.fromList(keyPair.privateKey.bytes),
