@@ -12,7 +12,7 @@ BlazeMessageData _$BlazeMessageDataFromJson(Map<String, dynamic> json) =>
       json['user_id'] as String,
       json['message_id'] as String,
       json['category'] as String?,
-      json['data'] as String,
+      BlazeMessageData._readData(json, 'data') as String,
       $enumDecode(_$MessageStatusEnumMap, json['status']),
       DateTime.parse(json['created_at'] as String),
       DateTime.parse(json['updated_at'] as String),

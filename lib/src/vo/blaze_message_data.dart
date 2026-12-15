@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:json_annotation/json_annotation.dart';
 
 import 'message_status.dart';
@@ -33,7 +35,9 @@ class BlazeMessageData {
   String messageId;
   @JsonKey(name: 'category')
   String? category;
-  @JsonKey(name: 'data')
+
+  /// Standard padded base64, whichever form the server sent.
+  @JsonKey(name: 'data', readValue: _readData)
   String data;
   @JsonKey(name: 'status')
   MessageStatus status;
@@ -56,6 +60,11 @@ class BlazeMessageData {
   int expireIn;
 
   Map<String, dynamic> toJson() => _$BlazeMessageDataToJson(this);
+
+  // The server sends unpadded base64url in data_base64; old servers send
+  // padded standard base64 in data.
+  static Object _readData(Map<dynamic, dynamic> json, String key) =>
+      base64.normalize((json['data_base64'] ?? json[key] ?? '') as String);
 
   String get senderId =>
       (representativeId?.isNotEmpty ?? false) ? representativeId! : userId;
