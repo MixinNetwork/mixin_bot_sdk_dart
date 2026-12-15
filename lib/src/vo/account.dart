@@ -68,7 +68,7 @@ class Account with Equatable {
   @JsonKey(name: 'session_id')
   final String sessionId;
   @JsonKey(name: 'pin_token')
-  final String pinToken;
+  final String? pinToken;
   @JsonKey(name: 'pin_token_base64')
   final String pinTokenBase64;
   @JsonKey(name: 'code_id')

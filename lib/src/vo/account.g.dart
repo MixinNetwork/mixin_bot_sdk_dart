@@ -19,7 +19,7 @@ Account _$AccountFromJson(Map<String, dynamic> json) => Account(
   isVerified: json['is_verified'] as bool,
   isScam: json['is_scam'] as bool,
   sessionId: json['session_id'] as String,
-  pinToken: json['pin_token'] as String,
+  pinToken: json['pin_token'] as String?,
   pinTokenBase64: json['pin_token_base64'] as String,
   codeId: json['code_id'] as String,
   codeUrl: json['code_url'] as String,
