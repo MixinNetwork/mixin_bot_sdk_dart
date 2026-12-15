@@ -25,8 +25,10 @@ void main() {
   });
 
   test('ignores the data key', () {
-    final data = BlazeMessageData.fromJson(_json({'data': 'aGk+/w=='}));
-    expect(data.dataBase64, '');
+    final data = BlazeMessageData.fromJson(
+      _json({'data': 'aGk+/w==', 'data_base64': 'aGk-_w'}),
+    );
+    expect(data.dataBase64, 'aGk-_w');
   });
 
   test('toJson writes data_base64 and round-trips the same bytes', () {
@@ -37,7 +39,10 @@ void main() {
     expect(decodeBase64(BlazeMessageData.fromJson(json).dataBase64), bytes);
   });
 
-  test('status entries without a payload parse', () {
-    expect(BlazeMessageData.fromJson(_json({})).dataBase64, '');
+  test('throws when data_base64 is absent', () {
+    expect(
+      () => BlazeMessageData.fromJson(_json({})),
+      throwsA(isA<TypeError>()),
+    );
   });
 }

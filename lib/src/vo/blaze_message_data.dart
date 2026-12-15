@@ -36,7 +36,7 @@ class BlazeMessageData {
 
   /// The payload as sent, usually unpadded base64url. Decode with
   /// `decodeBase64`.
-  @JsonKey(name: 'data_base64', defaultValue: '')
+  @JsonKey(name: 'data_base64')
   String dataBase64;
   @JsonKey(name: 'status')
   MessageStatus status;
