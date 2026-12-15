@@ -1,6 +1,6 @@
 ## 2.0.1
 * `Account.pinToken` is nullable. The server no longer returns `pin_token`; use `pinTokenBase64`.
-* `BlazeMessageData.data` reads `data_base64` only, like the Go SDK; the `data` key is ignored. `toJson` writes `data_base64`. The value is always normalized to padded standard base64, so existing readers keep working.
+* **Breaking:** `BlazeMessageData.data` is now `dataBase64`. It reads and writes `data_base64` and holds the value as sent (unpadded base64url), like the Go SDK. The `data` key is ignored and an absent value is an empty string. Decode it with `decodeBase64`.
 
 ## 2.0.0
 * **Breaking:** `signAuthTokenWithEdDSA` and `signAuthTokenWithRSA` take a `requestId` after `body`, which becomes the token's `jti`. The server now rejects a token whose `jti` is not the `X-Request-Id` of the request (`request_id_mismatch`). Send the same ID in that header.

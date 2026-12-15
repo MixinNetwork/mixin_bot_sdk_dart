@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:json_annotation/json_annotation.dart';
 
 import 'message_status.dart';
@@ -13,7 +11,7 @@ class BlazeMessageData {
     this.userId,
     this.messageId,
     this.category,
-    this.data,
+    this.dataBase64,
     this.status,
     this.createdAt,
     this.updatedAt,
@@ -36,9 +34,10 @@ class BlazeMessageData {
   @JsonKey(name: 'category')
   String? category;
 
-  /// Standard padded base64, whichever form the server sent.
-  @JsonKey(name: 'data_base64', readValue: _readData)
-  String data;
+  /// The payload as sent, usually unpadded base64url. Decode with
+  /// `decodeBase64`.
+  @JsonKey(name: 'data_base64', defaultValue: '')
+  String dataBase64;
   @JsonKey(name: 'status')
   MessageStatus status;
   @JsonKey(name: 'created_at')
@@ -60,10 +59,6 @@ class BlazeMessageData {
   int expireIn;
 
   Map<String, dynamic> toJson() => _$BlazeMessageDataToJson(this);
-
-  // The server sends unpadded base64url; same key as the Go SDK.
-  static Object _readData(Map<dynamic, dynamic> json, String key) =>
-      base64.normalize((json[key] ?? '') as String);
 
   String get senderId =>
       (representativeId?.isNotEmpty ?? false) ? representativeId! : userId;

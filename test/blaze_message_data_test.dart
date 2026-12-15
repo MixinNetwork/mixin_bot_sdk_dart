@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:mixin_bot_sdk_dart/mixin_bot_sdk_dart.dart';
 import 'package:test/test.dart';
 
@@ -20,26 +18,26 @@ void main() {
   // Bytes chosen so the base64url form has '-' and '_' and needs padding.
   final bytes = [104, 105, 62, 255];
 
-  test('reads unpadded base64url data_base64 as standard base64', () {
+  test('keeps the unpadded base64url data_base64 as sent', () {
     final data = BlazeMessageData.fromJson(_json({'data_base64': 'aGk-_w'}));
-    expect(data.data, 'aGk+/w==');
-    expect(base64Decode(data.data), bytes);
+    expect(data.dataBase64, 'aGk-_w');
+    expect(decodeBase64(data.dataBase64), bytes);
   });
 
   test('ignores the data key', () {
     final data = BlazeMessageData.fromJson(_json({'data': 'aGk+/w=='}));
-    expect(data.data, '');
+    expect(data.dataBase64, '');
   });
 
   test('toJson writes data_base64 and round-trips the same bytes', () {
     final data = BlazeMessageData.fromJson(_json({'data_base64': 'aGk-_w'}));
     final json = data.toJson();
     expect(json.containsKey('data'), isFalse);
-    expect(json['data_base64'], 'aGk+/w==');
-    expect(base64Decode(BlazeMessageData.fromJson(json).data), bytes);
+    expect(json['data_base64'], 'aGk-_w');
+    expect(decodeBase64(BlazeMessageData.fromJson(json).dataBase64), bytes);
   });
 
   test('status entries without a payload parse', () {
-    expect(BlazeMessageData.fromJson(_json({})).data, '');
+    expect(BlazeMessageData.fromJson(_json({})).dataBase64, '');
   });
 }
