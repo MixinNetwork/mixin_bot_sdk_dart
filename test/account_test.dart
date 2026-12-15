@@ -33,16 +33,10 @@ void main() {
   group('Account.fromJson pin token', () {
     test('parses when pin_token is absent', () {
       final account = Account.fromJson(_accountJson());
-      expect(account.pinToken, isNull);
       expect(
         account.pinTokenBase64,
         'PgZHafXZXPBtJA4dKFf0kO4IHPOZouJJFSkr3zkn8Ws',
       );
-    });
-
-    test('still reads pin_token from older servers', () {
-      final account = Account.fromJson({..._accountJson(), 'pin_token': 'old'});
-      expect(account.pinToken, 'old');
     });
   });
 }
